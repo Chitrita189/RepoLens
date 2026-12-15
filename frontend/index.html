@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoLens - GitHub Repository Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>RepoLens</h2>
+        <span>GitHub Repository Analyzer</span>
+    </header>
+
+    <main class="hero">
+        <h1>Understand Your GitHub Repository</h1>
+        <p>
+            Analyze repository structure, languages,
+            commits and documentation in one place.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="repoUrl"
+                placeholder="Enter GitHub repository URL"
+            >
+            <button id="analyzeBtn">Analyze Repository</button>
+        </div>
+
+        <p id="message"></p>
+    </main>
+
+    <section id="results" class="results hidden">
+
+        <h2>Repository Analysis</h2>
+
+        <div class="overview">
+            <div class="stat-card">
+                <h3>Repository</h3>
+                <p id="repoName">-</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Stars</h3>
+                <p id="stars">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Forks</h3>
+                <p id="forks">0</p>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <h3>Description</h3>
+            <p id="description">-</p>
+            <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer">
+                View on GitHub
+            </a>
+        </div>
+
+        <div class="result-card">
+            <h3>Repository Health Score</h3>
+            <h2 id="healthScore">0/100</h2>
+            <p id="healthRating">Not analyzed</p>
+            <div id="scoreDetails"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Repository Maintenance Report</h3>
+            <div id="maintenanceStatus"></div>
+            <div id="maintenanceDetails"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Detected Project Types</h3>
+            <div id="projectTypes"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Programming Languages</h3>
+            <div id="languages"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Recent Commits</h3>
+            <div id="commits"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Repository File Explorer</h3>
+            <p id="totalFiles"></p>
+            <div id="fileExplorer"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>README Documentation Analysis</h3>
+            <p id="readmeStatus"></p>
+            <div id="readmeChecks"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>Repository Health Report</h3>
+            <div id="healthChecks"></div>
+
+            <h3>Improvement Suggestions</h3>
+            <div id="suggestions"></div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>RepoLens | Built for developers</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

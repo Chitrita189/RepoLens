@@ -1,0 +1,272 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.navbar {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 25px;
+}
+
+.navbar span {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: white;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.hero p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 700px;
+    margin: 25px auto;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 14px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-box button:hover {
+    background: #1d4ed8;
+}
+
+.search-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.results {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.results > h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.result-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    margin-bottom: 20px;
+}
+
+.stat-card h3,
+.result-card h3 {
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.result-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.result-card a:hover {
+    text-decoration: underline;
+}
+
+/* Health score */
+#healthScore {
+    font-size: 36px;
+    color: #2563eb;
+    margin: 8px 0;
+}
+
+#healthRating {
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 15px;
+}
+
+#scoreDetails {
+    margin-top: 15px;
+}
+
+/* Health checks */
+.health-item,
+.readme-check {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.health-suggestion {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    border-radius: 5px;
+}
+
+/* Programming languages */
+.language-item {
+    margin-bottom: 16px;
+}
+
+.language-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.language-bar {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.language-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+/* Commits */
+.commit-item {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.commit-item p {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.commit-item small {
+    color: #64748b;
+}
+
+/* File explorer */
+#fileExplorer {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.file-item {
+    padding: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.file-item.folder {
+    font-weight: bold;
+    color: #1d4ed8;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #172554;
+    color: white;
+    margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+}
