@@ -3,7 +3,9 @@ async function analyzeRepository(owner, repo) {
     const baseUrl = `https://api.github.com/repos/${owner}/${repo}`;
 
     const headers = {
-        "Accept": "application/vnd.github+json"
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
+        "X-GitHub-Api-Version": "2022-11-28"
     };
 
     // Fetch repository information
@@ -14,7 +16,7 @@ async function analyzeRepository(owner, repo) {
             throw new Error("Repository not found or unavailable.");
         }
 
-        if (repoResponse.status === 403) {
+        if (repoResponse.status === 403 || repoResponse.status === 429) {
             throw new Error("GitHub API rate limit reached. Try again later.");
         }
 
@@ -186,15 +188,11 @@ async function analyzeRepository(owner, repo) {
         readme: filePaths.some(path =>
             path === "readme.md" || path.startsWith("readme.")
         ),
-
         gitignore: filePaths.includes(".gitignore"),
-
         license: filePaths.some(path =>
             /^license(\.|$)/.test(path)
         ),
-
         tests: hasTests,
-
         dependencyConfiguration: foundDependencyFiles.length > 0
     };
 
@@ -253,10 +251,6 @@ async function analyzeRepository(owner, repo) {
         ? new Date(repository.pushed_at)
         : null;
 
-    const createdDate = repository.created_at
-        ? new Date(repository.created_at)
-        : null;
-
     const daysSinceLastPush = lastPushDate
         ? Math.floor(
             (now.getTime() - lastPushDate.getTime()) /
@@ -286,8 +280,8 @@ async function analyzeRepository(owner, repo) {
         forks: repository.forks_count,
         url: repository.html_url,
 
-        projectTypes: projectTypes,
-        languages: languages,
+        projectTypes,
+        languages,
 
         recentCommits: commits.map(commit => ({
             message: commit.commit.message,
@@ -305,15 +299,15 @@ async function analyzeRepository(owner, repo) {
 
         readme: {
             found: Boolean(readmeContent),
-            headings: headings,
-            sections: sections
+            headings,
+            sections
         },
 
         health: {
             score: healthScore,
             rating: healthRating,
             checks: healthChecks,
-            suggestions: suggestions
+            suggestions
         },
 
         dependencyFiles: foundDependencyFiles,
@@ -322,7 +316,7 @@ async function analyzeRepository(owner, repo) {
             createdAt: repository.created_at,
             lastUpdatedAt: repository.updated_at,
             lastPushAt: repository.pushed_at,
-            daysSinceLastPush: daysSinceLastPush,
+            daysSinceLastPush,
             openIssues: repository.open_issues_count,
             archived: repository.archived,
             defaultBranch: repository.default_branch,
