@@ -1,45 +1,43 @@
 # RepoLens — GitHub Repository Analyzer
 
-RepoLens is a web-based application that analyzes public GitHub repositories and presents important repository information in a single dashboard. It helps users understand a repository's structure, technologies, documentation, and maintenance status without manually exploring multiple files.
+RepoLens is a web-based application that analyzes public GitHub repositories and presents important repository information in a single dashboard. It helps users understand repository structure, technologies, documentation, and maintenance status.
 
-## Official Demo
+## Working Demo
 
-**[Click Here to Open RepoLens](https://YOUR-RENDER-SERVICE-NAME.onrender.com)**
+**[Live Demo – RepoLens](PASTE_YOUR_ACTUAL_RENDER_URL_HERE)**
 
-Open the live application, enter any public GitHub repository URL, and click **Analyze Repository** to view its analysis.
+Open the application, enter any public GitHub repository URL, and click **Analyze Repository** to view its analysis.
 
 ## Features
 
 - **Repository Overview** – Displays repository name, description, stars, and forks.
-- **Language Analysis** – Shows the programming languages used in the repository.
+- **Language Analysis** – Shows programming languages used in the repository.
 - **Recent Commits** – Displays recent commit information.
 - **File Explorer** – Provides a preview of the repository's file structure.
 - **README Analysis** – Checks README headings and important documentation sections.
-- **Repository Health Score** – Evaluates basic project setup and documentation checks.
+- **Repository Health Score** – Evaluates basic project setup and documentation.
 - **Project Type Detection** – Identifies the likely project type using repository files.
-- **Maintenance Analysis** – Displays repository activity and maintenance-related information.
+- **Maintenance Analysis** – Displays repository activity and maintenance information.
 - **Improvement Suggestions** – Provides suggestions based on detected repository information.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML | Structures the frontend |
-| CSS | Styles the application |
-| JavaScript | Handles frontend interactions |
-| Node.js | Runs the backend environment |
-| Express.js | Handles server requests and API routes |
-| GitHub REST API | Retrieves repository information |
+| HTML | Frontend structure |
+| CSS | Application styling |
+| JavaScript | Frontend interactions |
+| Node.js | Backend runtime |
+| Express.js | Server and API routes |
+| GitHub REST API | Repository data retrieval |
 
 ## Requirements
 
-- Node.js 18 or later (Node.js 20 LTS or newer recommended)
+- Node.js 18 or later
 - npm
 - Internet connection
 
 ## Installation and Setup
-
-To run RepoLens locally:
 
 1. Clone the repository:
 
@@ -65,13 +63,13 @@ To run RepoLens locally:
    npm start
    ```
 
-5. Open your browser and visit:
+5. Open your browser:
 
    ```text
    http://localhost:5000
    ```
 
-For development with automatic server restart, run:
+For development:
 
 ```bash
 npm run dev
@@ -79,26 +77,23 @@ npm run dev
 
 ## How to Use
 
-1. Open the RepoLens application.
+1. Open RepoLens.
 2. Enter a public GitHub repository URL.
-3. Click the **Analyze Repository** button.
-4. Wait for the repository information to load.
-5. Explore the dashboard to view repository details, languages, commits, files, README checks, health score, and suggestions.
+3. Click **Analyze Repository**.
+4. View the repository analysis dashboard.
+5. Explore repository details, languages, commits, files, README checks, health score, and improvement suggestions.
 
 ## Project Structure
 
 ```text
 RepoLens/
-│
 ├── backend/
 │   ├── server.js
 │   └── github.js
-│
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-│
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
@@ -107,7 +102,7 @@ RepoLens/
 
 ## Repository Health Score
 
-RepoLens calculates a basic repository health score using predefined checks related to:
+RepoLens calculates a basic health score using predefined checks for:
 
 - README documentation
 - `.gitignore` file
@@ -115,26 +110,23 @@ RepoLens calculates a basic repository health score using predefined checks rela
 - Test files
 - Dependency configuration
 
-The score provides a basic indication of repository setup. It does not measure code quality, security, or overall software reliability.
+The score indicates basic repository setup and does not measure overall code quality or security.
 
 ## Limitations
 
-- Currently supports public GitHub repositories only.
-- Repository information depends on the availability of the GitHub REST API.
-- GitHub API rate limits may affect requests.
-- The file explorer displays a limited preview of repository files.
-- README analysis checks for headings and section keywords rather than evaluating documentation quality.
+- Supports public GitHub repositories only.
+- Depends on GitHub REST API availability and rate limits.
+- Displays a limited preview of repository files.
+- README analysis checks headings and section keywords rather than documentation quality.
 - The health score is based on predefined checks and is not a complete quality assessment.
 
 ## Future Improvements
 
-- Add support for private repositories.
-- Introduce more detailed code quality checks.
-- Improve documentation analysis.
-- Add automated testing and security checks.
-- Provide downloadable repository analysis reports.
+- Support for private repositories.
+- More detailed code quality analysis.
+- Improved documentation analysis.
+- Automated testing and security checks.
+- Downloadable repository analysis reports.
 
-## Source Code
 
-**[View RepoLens on GitHub](https://github.com/Chitrita189/RepoLens)**
 
