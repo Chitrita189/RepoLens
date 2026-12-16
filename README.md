@@ -128,5 +128,5 @@ The score is intended as a basic project setup indicator. It does not measure co
 
 ## Live Demo
 
-**Live Application:** YOUR_RENDER_URL
+**Live Application:** [Open RepoLens](https://YOUR-RENDER-URL)
 
